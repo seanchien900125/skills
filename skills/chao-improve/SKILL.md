@@ -1,9 +1,9 @@
 ---
-name: chao-health
+name: chao-improve
 description: 使用者說「健檢這個專案」「哪裡該重構」「有什麼可以刪」「文件和程式一致嗎」時使用。找出架構、多餘程式與文件落差，只提出報告，由使用者挑一項後進入 chao-plan。r04 的重構用 r04-refactor。
 ---
 
-# chao-health 定期健檢
+# chao-improve 定期健檢
 
 找出最值得改善的地方。**只提出報告，不修改程式。**
 
