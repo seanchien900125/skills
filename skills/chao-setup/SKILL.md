@@ -92,7 +92,7 @@ fi
 COMMAND=$(jq -r '.tool_input.command // empty') || { echo "BLOCKED: 無法讀取指令。" >&2; exit 2; }
 S='[[:space:]]+'
 G="git(${S}-[^[:space:]]+(${S}[^-[:space:]][^[:space:]]*)?)*${S}"
-E='([[:space:];&|)]|$)'
+E='([[:space:];&|)`]|$)'
 PATTERNS=(
   "${G}push${E}"
   "${G}reset${S}(.*${S})?--hard"
@@ -115,6 +115,7 @@ exit 0
 | --- | --- |
 | `git push origin main` | 2 |
 | `git -C repo push` | 2 |
+| ``echo `git push` `` | 2 |
 | `git reset --hard` | 2 |
 | `git status` | 0 |
 | `git commit -m "explain git push"` | 0 |
