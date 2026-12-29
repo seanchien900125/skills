@@ -16,20 +16,20 @@
 
 ## 安裝
 
-這個 repo 本身就是 plugin marketplace，名稱是 `chao-skills`，裡面有一個 plugin `chao`，包含全部九個 skills。在終端機執行你使用的工具那一段：
+這個 repo 本身就是 plugin marketplace，名稱是 `chao-skills`，裡面有一個 plugin `seanchien900125`，包含全部九個 skills。在終端機執行你使用的工具那一段：
 
 **Claude Code**
 
 ```bash
 claude plugin marketplace add seanchien900125/skills
-claude plugin install chao@chao-skills
+claude plugin install seanchien900125@chao-skills
 ```
 
 **Codex**
 
 ```bash
 codex plugin marketplace add seanchien900125/skills
-codex plugin add chao@chao-skills
+codex plugin add seanchien900125@chao-skills
 ```
 
 Codex CLI 0.176.0 起，預設不把 skill 的描述提供給 AI，所以較難依對話自動選用。請直接輸入 skill 名稱，或在 `~/.codex/config.toml` 加入：
@@ -43,10 +43,10 @@ omit_skill_descriptions = false
 
 ```bash
 copilot plugin marketplace add seanchien900125/skills
-copilot plugin install chao@chao-skills
+copilot plugin install seanchien900125@chao-skills
 ```
 
-**VS Code 的 GitHub Copilot**（依官方文件整理，尚未實測）：在 `settings.json` 加入下列設定，再到擴充功能搜尋 `@agentPlugins` 安裝 `chao`。
+**VS Code 的 GitHub Copilot**（依官方文件整理，尚未實測）：在 `settings.json` 加入下列設定，再到擴充功能搜尋 `@agentPlugins` 安裝 `seanchien900125`。
 
 ```json
 "chat.plugins.marketplaces": ["seanchien900125/skills"]
@@ -58,8 +58,8 @@ copilot plugin install chao@chao-skills
 
 | 工具 | 直接指定的寫法 |
 | --- | --- |
-| Claude Code | `/chao:chao-plan` |
-| Codex | `$chao:chao-plan` |
+| Claude Code | `/seanchien900125:chao-plan` |
+| Codex | `$seanchien900125:chao-plan` |
 | GitHub Copilot CLI | `/chao-plan` |
 
 `chao-setup` 的 git 防護在 Codex 與 Copilot CLI 要先由使用者信任才會生效，步驟寫在該 skill 中。
@@ -68,9 +68,9 @@ copilot plugin install chao@chao-skills
 
 | 工具 | 指令 |
 | --- | --- |
-| Claude Code | `claude plugin marketplace update chao-skills`，再執行 `claude plugin update chao@chao-skills` |
-| Codex | `codex plugin marketplace upgrade chao-skills`，再執行 `codex plugin add chao@chao-skills` |
-| GitHub Copilot CLI | `copilot plugin marketplace update chao-skills`，再執行 `copilot plugin update chao@chao-skills` |
+| Claude Code | `claude plugin marketplace update chao-skills`，再執行 `claude plugin update seanchien900125@chao-skills` |
+| Codex | `codex plugin marketplace upgrade chao-skills`，再執行 `codex plugin add seanchien900125@chao-skills` |
+| GitHub Copilot CLI | `copilot plugin marketplace update chao-skills`，再執行 `copilot plugin update seanchien900125@chao-skills` |
 
 ## 維護
 
