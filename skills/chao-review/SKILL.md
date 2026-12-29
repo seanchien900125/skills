@@ -22,7 +22,7 @@ description: 實作完成後，或使用者說「審查」「review 這次改動
    - `git diff --merge-base <起點>`，包含已提交與未提交的改動
    - `git ls-files --others --exclude-standard`，未追蹤的新檔案也要讀
 3. 找出規格：核准的計畫、issue 或使用者的要求。找不到就問；真的沒有就略過規格檢查並寫明。
-4. 找出專案規範：CLAUDE.md、CONTRIBUTING、程式規範、決策紀錄與 `GLOSSARY.md`。
+4. 找出專案規範：專案規則檔（CLAUDE.md 或 AGENTS.md）、CONTRIBUTING、程式規範、決策紀錄與 `GLOSSARY.md`。
 
 ## 步驟 2：兩個獨立審查者同時檢查
 

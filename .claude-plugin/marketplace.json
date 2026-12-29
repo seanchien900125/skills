@@ -1,0 +1,12 @@
+{
+  "name": "chao-skills",
+  "owner": { "name": "seanchien900125", "url": "https://github.com/seanchien900125" },
+  "description": "繁體中文的軟體開發 skills，供 Claude Code、Codex 與 GitHub Copilot 使用。",
+  "plugins": [
+    {
+      "name": "seanchien900125",
+      "source": "./",
+      "description": "九個繁體中文的軟體開發 skills：計畫、實作、審查、提交、除錯、專案準備、健檢、交接與記錄犯錯。"
+    }
+  ]
+}

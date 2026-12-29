@@ -1,0 +1,12 @@
+{
+  "name": "chao-skills",
+  "interface": { "displayName": "Chao Skills" },
+  "plugins": [
+    {
+      "name": "seanchien900125",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
