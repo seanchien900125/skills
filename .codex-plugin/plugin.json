@@ -1,0 +1,16 @@
+{
+  "name": "chao",
+  "version": "1.0.0",
+  "description": "九個繁體中文的軟體開發 skills：計畫、實作、審查、提交、除錯、專案準備、健檢、交接與記錄犯錯。",
+  "author": { "name": "seanchien900125", "url": "https://github.com/seanchien900125" },
+  "homepage": "https://github.com/seanchien900125/skills",
+  "repository": "https://github.com/seanchien900125/skills",
+  "keywords": ["skills", "workflow", "zh-TW"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Chao 開發 skills",
+    "shortDescription": "計畫、實作、審查、提交與除錯的繁體中文流程",
+    "developerName": "seanchien900125",
+    "category": "Developer Tools"
+  }
+}

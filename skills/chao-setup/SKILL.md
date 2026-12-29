@@ -1,6 +1,6 @@
 ---
 name: chao-setup
-description: 新專案第一次使用 AI 開發，或使用者說「設定這個專案」「整理 CLAUDE.md」「建立驗證方式」「安裝 git 防護」時使用。可以只做其中一項。
+description: 新專案第一次使用 AI 開發，或使用者說「設定這個專案」「整理 CLAUDE.md」「整理 AGENTS.md」「建立驗證方式」「安裝 git 防護」時使用。可以只做其中一項。
 ---
 
 # chao-setup 專案準備
@@ -9,7 +9,21 @@ description: 新專案第一次使用 AI 開發，或使用者說「設定這個
 
 全程用繁體中文、白話回覆。使用者只要求其中一項時，只做那一項。
 
-## 一、整理 CLAUDE.md
+## 先確認使用哪些工具
+
+各工具讀取的位置不同。先看專案已有哪些檔案，無法判斷才問使用者會用哪些工具，**只建立用得到的檔案**。
+
+| 工具 | 專案規則檔 | 專案 skill |
+| --- | --- | --- |
+| Claude Code | `CLAUDE.md` | `.claude/skills/` |
+| Codex | `AGENTS.md` | `.agents/skills/` |
+| GitHub Copilot | `AGENTS.md` 或 `CLAUDE.md` | `.claude/skills/` 或 `.agents/skills/` |
+
+同時使用 Claude Code 與 Codex 時，規則只寫在 `AGENTS.md`，`CLAUDE.md` 只放一行 `@AGENTS.md`，避免維護兩份。
+
+以下的「規則檔」與「skill 資料夾」都指這張表的位置。
+
+## 一、整理規則檔
 
 1. 讀專案設定、建置腳本、README 與現有的規則檔，再看幾個有代表性的程式。
 2. 把現有規則逐條分類：
@@ -20,17 +34,17 @@ description: 新專案第一次使用 AI 開發，或使用者說「設定這個
 | 能用型別、lint 或測試檢查 | 建議改成自動檢查 |
 | 需要判斷，或操作、安全上的限制 | 保留，寫短一點 |
 
-3. CLAUDE.md 只留每次都需要的內容：專案一句話說明、確切的執行與測試指令、看不出來的慣例、不能做的事、重要文件的位置。
-4. 只有特定工作才用到的內容，放進獨立文件或專案 skill，在 CLAUDE.md 留連結。
+3. 規則檔只留每次都需要的內容：專案一句話說明、確切的執行與測試指令、看不出來的慣例、不能做的事、重要文件的位置。
+4. 只有特定工作才用到的內容，放進獨立文件或專案 skill，在規則檔留連結。
 5. 列出新增、刪除、改成檢查的內容與理由，**使用者同意後才修改**。
 
 改成自動檢查時，先確認它真的會抓到違規的例子，錯誤訊息也要說明正確做法，之後才刪除原本的文字。操作與安全規則在實際檢查生效前不能刪。
 
-不把密碼、個人資料或會很快過期的數字寫進 CLAUDE.md。
+不把密碼、個人資料或會很快過期的數字寫進規則檔。
 
 ## 二、建立專案的驗證 skill
 
-產生 `.claude/skills/verify-<專案名>/SKILL.md`，讓 AI 之後能像使用者一樣操作並留下證據。已有同名 skill 時先讀過再更新。
+在 skill 資料夾產生 `verify-<專案名>/SKILL.md`，讓 AI 之後能像使用者一樣操作並留下證據。已有同名 skill 時先讀過再更新。同時使用 Claude Code 與 Codex 時，兩個資料夾各放一份相同的內容，更新時一起改。
 
 1. **從專案找答案**，找不到才問：使用者實際碰到的是網頁、命令列、API 還是函式庫？怎麼啟動？怎麼操作？能看到什麼證據？可以同時開兩份嗎？
 2. **先實際啟動一次。** 啟動不了就先解決或回報，不要依照壞掉的狀態寫說明。
@@ -52,12 +66,17 @@ description: 新專案第一次使用 AI 開發，或使用者說「設定這個
 
 ## 三、安裝 git 防護（選用）
 
-擋下 AI 在 Claude Code 執行的 `git push`，以及會丟失工作的 git 指令。這會影響之後的工作方式，**先詢問使用者要不要安裝，以及裝在哪裡**：
+擋下 AI 執行的 `git push`，以及會丟失工作的 git 指令。這會影響之後的工作方式，**先詢問使用者要不要安裝，以及裝在哪裡**：
 
-| 範圍 | 腳本 | 設定檔 |
-| --- | --- | --- |
-| 只有這個專案（雲端環境請選這個，並提交這兩個檔案） | `.claude/hooks/block-dangerous-git.sh` | `.claude/settings.json` |
-| 這台電腦的所有專案 | `~/.claude/hooks/block-dangerous-git.sh` | `~/.claude/settings.json` |
+| 範圍 | 工具 | 腳本 | 設定檔 |
+| --- | --- | --- | --- |
+| 只有這個專案（雲端環境請選這個，並提交這些檔案） | Claude Code、Copilot CLI（共用） | `.claude/hooks/block-dangerous-git.sh` | `.claude/settings.json` |
+| | Codex | `.codex/hooks/block-dangerous-git.sh` | `.codex/hooks.json` |
+| 這台電腦的所有專案 | Claude Code | `~/.claude/hooks/block-dangerous-git.sh` | `~/.claude/settings.json` |
+| | Codex | `~/.codex/hooks/block-dangerous-git.sh` | `~/.codex/hooks.json` |
+| | Copilot CLI | `~/.copilot/hooks/block-dangerous-git.sh` | `~/.copilot/hooks/block-dangerous-git.json` |
+
+每個工具用的腳本內容都相同。
 
 ### 安裝步驟
 
@@ -104,6 +123,8 @@ exit 0
 
 4. 讀取現有設定檔，把下列內容**合併**進去，保留其他設定與 hooks。改完確認 JSON 格式正確。
 
+**Claude Code（專案內的 Copilot CLI 也會讀取）**
+
 ```json
 {
   "hooks": {
@@ -124,12 +145,55 @@ exit 0
 
 裝在所有專案時，`command` 改為 `~/.claude/hooks/block-dangerous-git.sh`。
 
-5. 確認真的生效：執行 `git push --dry-run`，應該看到 `BLOCKED`；它即使沒被擋下也不會真的推送。再執行 `git status`，應該正常。沒有生效時，請使用者重新啟動 Claude Code 再測。
+**Codex**
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(git rev-parse --show-toplevel)/.codex/hooks/block-dangerous-git.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+裝在所有專案時，`command` 改為 `~/.codex/hooks/block-dangerous-git.sh`。
+
+**Copilot CLI，裝在所有專案時**（事件名稱的大小寫不能改，否則腳本讀不到指令）
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "bash": "~/.copilot/hooks/block-dangerous-git.sh",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
+```
+
+5. **請使用者完成信任，否則防護不會執行：**
+   - Codex：信任這個專案，再輸入 `/hooks` 檢查並信任這個 hook。腳本設定改過後要重新信任。
+   - Copilot CLI：啟動時選擇信任這個資料夾。
+6. 在每個安裝的工具中各自確認真的生效：執行 `git push --dry-run`，應該被擋下（Claude Code 與 Codex 顯示 `BLOCKED`，Copilot CLI 顯示 `Denied by preToolUse hook`）；它即使沒被擋下也不會真的推送。再執行 `git status`，應該正常。沒有生效時，請使用者重新啟動該工具再測。
 
 ### 要告訴使用者的限制
 
-- 只對 Claude Code 有效，使用者自己在終端機執行的指令不受影響。
+- 只對有安裝並完成信任的工具有效，使用者自己在終端機執行的指令不受影響。
 - 它比對指令文字，擋不住寫在其他腳本裡的推送，不能取代 GitHub 的分支保護。
+- VS Code 裡的 Copilot 與雲端版 Copilot 沒有驗證過，不能假設有效。
 - 要移除時，刪除設定檔中的這一段與腳本。
 
 不可為了完成工作而自行停用或繞過防護。
