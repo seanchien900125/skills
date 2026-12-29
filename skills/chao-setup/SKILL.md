@@ -1,9 +1,9 @@
 ---
-name: dev-setup
+name: chao-setup
 description: 新專案第一次使用 AI 開發，或使用者說「設定這個專案」「整理 CLAUDE.md」「建立驗證方式」「安裝 git 防護」時使用。可以只做其中一項。
 ---
 
-# dev-setup 專案準備
+# chao-setup 專案準備
 
 讓 AI 每次進入專案時，都知道規則、知道怎麼驗證，而且不會自己推送。
 

@@ -1,9 +1,9 @@
 ---
-name: dev-learn
+name: chao-learn
 description: 開發時使用者糾正 AI、AI 發現自己做錯，或使用者說「記下這個錯誤」「不要再犯」「檢討這次」「把教訓寫成 skill」時使用。先記錄錯誤，重複發生才提議改成自動檢查或 skill。
 ---
 
-# dev-learn 記錄犯錯
+# chao-learn 記錄犯錯
 
 把 AI 犯的錯留下來，並讓重複的錯誤不再發生。
 

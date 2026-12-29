@@ -1,9 +1,9 @@
 ---
-name: dev-handoff
+name: chao-handoff
 description: 使用者說「交接」「換新對話」「先到這裡」「之後再繼續」，或提供交接文件要接手時使用。寫下進度、決定、證據與下一步，讓新的對話能直接接續。
 ---
 
-# dev-handoff 交接
+# chao-handoff 交接
 
 讓沒有看過這次對話的 AI 能正確接手。
 
